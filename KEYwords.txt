@@ -1,0 +1,159 @@
+This is a list of SQL keywords from the proj2-makeSchema.sql file
+========================================================================
+
+CREATE TABLE:
+    Creates a new table in the database with specified columns and data types.
+    Example: CREATE TABLE Pharmacy (...);
+
+VARCHAR2:
+    Variable-length character string data type (Oracle-specific).
+    Stores text up to the specified maximum length.
+    Example: VARCHAR2(100) can store up to 100 characters.
+
+PRIMARY KEY:
+    Uniquely identifies each row in a table. No duplicate values allowed, and cannot be NULL.
+    Each table can have only one primary key.
+    Example: Pharmacy_Id VARCHAR2(10) PRIMARY KEY
+
+UNIQUE:
+    Ensures all values in a column are different (no duplicates).
+    Unlike PRIMARY KEY, a column can have multiple UNIQUE constraints and can contain NULL.
+    Example: Business_License VARCHAR2(50) UNIQUE
+
+NOT NULL:
+    Requires that a column must always have a value (cannot be empty/NULL).
+    Example: Name VARCHAR2(100) NOT NULL
+
+UNIQUE NOT NULL:
+    Combination: column must have unique values AND cannot be empty.
+    Example: Business_License VARCHAR2(50) UNIQUE NOT NULL
+
+NUMBER:
+    Numeric data type for storing numbers (integers or decimals).
+    NUMBER(x,y) where x = total digits, y = decimal places.
+    Example: NUMBER(12,2) stores up to 9999999999.99
+
+DEFAULT:
+    Specifies a default value for a column if no value is provided during INSERT.
+    Example: Sales NUMBER(12,2) DEFAULT 0  (if not specified, sales = 0)
+
+CHAR:
+    Fixed-length character string data type.
+    Always uses the full length specified, padding with spaces if needed.
+    Example: CHAR(11) always stores exactly 11 characters
+
+CONSTRAINT:
+    Defines a rule that the data must follow (used to name constraints).
+    Example: CONSTRAINT fk_people_pharmacy FOREIGN KEY (Pharmacy_Id)
+
+FOREIGN KEY:
+    Links a column in one table to the PRIMARY KEY of another table.
+    Ensures referential integrity (value must exist in the referenced table).
+    Example: FOREIGN KEY (Pharmacy_Id) REFERENCES Pharmacy(Pharmacy_Id)
+
+REFERENCES:
+    Specifies which table and column a FOREIGN KEY points to.
+    Example: REFERENCES Pharmacy(Pharmacy_Id)
+
+ON DELETE CASCADE:
+    When a row in the parent table is deleted, automatically delete all related rows in child table.
+    Example: If a Person is deleted, their Customer record is also automatically deleted.
+
+CHECK:
+    Enforces a condition that values must satisfy.
+    Example: CHECK (Price > 0) ensures price is always positive.
+    Example: CHECK (Inventory >= 0) ensures inventory cannot be negative.
+
+DATE:
+    Data type for storing date and time values.
+    Example: Expiration_Dates DATE
+
+INSERT INTO:
+    Adds new rows of data into a table.
+    Example: INSERT INTO Pharmacy VALUES ('PH001', 'VitalScript', ...);
+
+VALUES:
+    Specifies the actual data to be inserted into the table.
+    Must match the order and data types of the columns.
+    Example: VALUES ('PH001', 'VitalScript Pharmacy', 'BL-2023-001', 125000.50, '...')
+
+NULL:
+    Represents missing or unknown data (empty value).
+    Example: Pharmacy_Id can be NULL (person not associated with a pharmacy)
+
+COMMIT:
+    Saves all changes made in the current transaction to the database permanently.
+    Without COMMIT, changes are temporary and will be lost when you disconnect.
+
+SELECT:
+    Retrieves data from one or more tables.
+    Example: SELECT * FROM Pharmacy; (get all columns from Pharmacy table)
+
+AS:
+    Creates an alias (alternate name) for a column or table in query results.
+    Example: SELECT 'Pharmacy' AS TableName  (renames output column to "TableName")
+
+FROM:
+    Specifies which table(s) to retrieve data from.
+    Example: SELECT * FROM Pharmacy;
+
+COUNT(*):
+    Aggregate function that counts the number of rows.
+    Example: COUNT(*) returns total number of rows in a table.
+
+UNION ALL:
+    Combines results from multiple SELECT statements into one result set.
+    Keeps all rows including duplicates (UNION removes duplicates).
+    Example: SELECT ... UNION ALL SELECT ... (stacks results together)
+
+TO_DATE:
+    Converts a string into a DATE data type with specified format.
+    Example: TO_DATE('2026-12-31', 'YYYY-MM-DD') converts string to date.
+
+DUAL:
+    Oracle's special dummy table with one row, used for SELECT statements that don't need a real table.
+    Example: SELECT 'Success!' FROM DUAL;
+
+
+ADDITIONAL KEYWORDS YOU MIGHT SEE:
+========================================================================
+
+WHERE:
+    Filters rows based on a condition.
+    Example: SELECT * FROM Pharmacy WHERE Sales > 100000;
+
+ORDER BY:
+    Sorts query results by one or more columns.
+    Example: SELECT * FROM Pharmacy ORDER BY Sales DESC;
+
+GROUP BY:
+    Groups rows with the same values together (used with aggregate functions).
+    Example: SELECT City, COUNT(*) FROM People GROUP BY City;
+
+JOIN:
+    Combines rows from two or more tables based on a related column.
+    Example: SELECT * FROM People JOIN Employee ON People.SSN = Employee.SSN;
+
+UPDATE:
+    Modifies existing data in a table.
+    Example: UPDATE Pharmacy SET Sales = 100000 WHERE Pharmacy_Id = 'PH001';
+
+DELETE:
+    Removes rows from a table.
+    Example: DELETE FROM Customer WHERE SSN = '123-45-6789';
+
+DROP TABLE:
+    Completely removes a table and all its data from the database.
+    Example: DROP TABLE Pharmacy;
+
+CASCADE CONSTRAINTS:
+    When dropping a table, also removes all constraints (like foreign keys) that reference it.
+    Example: DROP TABLE Pharmacy CASCADE CONSTRAINTS;
+
+ROLLBACK:
+    Undoes all changes made since the last COMMIT (reverses transactions).
+    Example: UPDATE table SET ...; ROLLBACK; (changes are undone)
+
+DESC / DESCRIBE:
+    Shows the structure of a table (columns, data types, constraints).
+    Example: DESC Pharmacy;
