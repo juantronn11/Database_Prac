@@ -4,6 +4,8 @@
 -- Work through these exercises to practice SQL commands
 -- Answer key is at the bottom - try not to peek!
 -- ================================================================
+-- Worksheet made by ClaudeAI - www.claude.ai
+-- ================================================================
 
 -- SECTION 1: BASIC SELECT QUERIES
 -- ================================================================
